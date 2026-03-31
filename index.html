@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio Profesional Abdul Muhamad Nasir - Pengembang Web & Digital Enthusiast">
+    <title>Abdul Muhamad Nasir | Portofolio Eksklusif</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 
+                        primary: '#020617', 
+                        accent: '#2563eb',  
+                        secondary: '#64748b'
+                    },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            background: #ffffff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.03) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.03) 0px, transparent 50%);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+        }
+
+        .nav-active { color: #2563eb !important; }
+        
+        @media (min-width: 768px) {
+            .nav-active::after { 
+                content: ''; position: absolute; bottom: -8px; left: 50%; width: 4px; height: 4px; 
+                background: #2563eb; border-radius: 50%; transform: translateX(-50%);
+            }
+        }
+
+        .card-premium {
+            background: white;
+            border: 1px solid rgba(241, 245, 249, 1);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .card-premium:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.08);
+            border-color: rgba(37, 99, 235, 0.15);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #020617 30%, #2563eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content-section {
+            transition: all 0.5s ease-in-out;
+        }
+
+        input:focus ~ label, input:not(:placeholder-shown) ~ label,
+        textarea:focus ~ label, textarea:not(:placeholder-shown) ~ label {
+            transform: translateY(-20px) scale(0.85);
+            color: #2563eb;
+        }
+
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .menu-open { transform: translateX(0) !important; }
+    </style>
+</head>
+<body class="text-slate-900 selection:bg-accent/10 selection:text-accent">
+
+    <nav class="fixed top-0 left-0 w-full z-[100] glass-header">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+            <button onclick="navigate('home')" class="group flex items-center gap-3 outline-none">
+                <div class="w-9 h-9 bg-primary rounded-xl flex items-center justify-center text-white font-black text-sm group-hover:bg-accent transition-all duration-300">AM</div>
+                <span class="font-extrabold text-xl tracking-tighter text-primary">Nasir<span class="text-accent">.</span></span>
+            </button>
+            
+            <div class="hidden md:flex space-x-10 text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400">
+                <button onclick="navigate('home')" id="btn-home" class="nav-btn nav-active relative hover:text-primary transition-colors outline-none">Beranda</button>
+                <button onclick="navigate('profil')" id="btn-profil" class="nav-btn relative hover:text-primary transition-colors outline-none">Profil</button>
+                <button onclick="navigate('karier')" id="btn-karier" class="nav-btn relative hover:text-primary transition-colors outline-none">Pengalaman</button>
+                <button onclick="navigate('project')" id="btn-project" class="nav-btn relative hover:text-primary transition-colors outline-none">Karya</button>
+                <button onclick="navigate('kontak')" id="btn-kontak" class="nav-btn relative hover:text-primary transition-colors outline-none">Kontak</button>
+            </div>
+
+            <button onclick="toggleMenu()" class="md:hidden text-primary p-2 outline-none">
+                <i id="menu-icon" class="fas fa-bars-staggered text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[90] bg-white translate-x-full md:hidden flex flex-col justify-center items-center space-y-8 p-10">
+        <button onclick="navigateMobile('home')" class="text-3xl font-black text-primary tracking-tighter hover:text-accent transition-all">Beranda</button>
+        <button onclick="navigateMobile('profil')" class="text-3xl font-black text-primary tracking-tighter hover:text-accent transition-all">Profil</button>
+        <button onclick="navigateMobile('karier')" class="text-3xl font-black text-primary tracking-tighter hover:text-accent transition-all">Pengalaman</button>
+        <button onclick="navigateMobile('project')" class="text-3xl font-black text-primary tracking-tighter hover:text-accent transition-all">Karya</button>
+        <button onclick="navigateMobile('kontak')" class="text-3xl font-black text-primary tracking-tighter hover:text-accent transition-all">Kontak</button>
+    </div>
+
+    <main class="pt-32 md:pt-52 pb-20 px-6 max-w-6xl mx-auto min-h-screen">
+
+        <section id="section-home" class="content-section flex flex-col md:flex-row items-center gap-12 md:gap-24 py-10">
+            <div class="flex-1 space-y-8 md:space-y-10 text-center md:text-left order-2 md:order-1">
+                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-slate-50 border border-slate-100 shadow-sm mx-auto md:mx-0">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                    </span>
+                    <span class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500">Tersedia untuk Proyek</span>
+                </div>
+                <h1 class="text-5xl md:text-8xl font-extrabold tracking-tighter leading-[1.1] md:leading-[0.9] text-primary">
+                    Abdul <br class="hidden md:block"> <span class="text-gradient">M Nasir.</span>
+                </h1>
+                <p class="text-slate-500 text-base md:text-xl leading-relaxed max-w-md font-medium opacity-80 mx-auto md:mx-0">
+                    "Daripada aku yang jatuh mengejar bintang, lebih baik aku terbaring menatap keindahannya."
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-4">
+                    <button onclick="navigate('project')" class="px-8 md:px-10 py-5 bg-primary text-white text-[10px] font-black uppercase tracking-[0.3em] rounded-2xl hover:bg-accent transition-all duration-500 active:scale-95">Lihat Portofolio</button>
+                    <button onclick="navigate('kontak')" class="px-8 md:px-10 py-5 border-2 border-slate-100 text-primary text-[10px] font-black uppercase tracking-[0.3em] rounded-2xl hover:border-accent transition-all duration-500 active:scale-95">Hubungi Saya</button>
+                </div>
+            </div>
+            <div class="relative group order-1 md:order-2 flex justify-center">
+                <div class="absolute -inset-4 bg-gradient-to-tr from-accent/20 to-purple-500/20 rounded-[4rem] blur-2xl opacity-0 group-hover:opacity-100 transition duration-1000"></div>
+                <div class="overflow-hidden rounded-[3.5rem] shadow-2xl bg-slate-100">
+                    <img src="foto.jpg" alt="Abdul Muhamad Nasir" class="relative w-64 md:w-80 h-[350px] md:h-[500px] object-cover grayscale hover:grayscale-0 hover:scale-105 transition-all duration-1000">
+                </div>
+            </div>
+        </section>
+
+        <section id="section-profil" class="content-section hidden space-y-16 md:space-y-20 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary">Esensi Diri<span class="text-accent">.</span></h2>
+                        <div class="h-1 w-20 bg-accent rounded-full"></div>
+                    </div>
+                    <p class="text-slate-600 text-base md:text-lg leading-relaxed font-light">
+                        Lahir pada tanggal <span class="font-bold text-primary">31 Januari 2006</span>, kini mendedikasikan waktu untuk studi di <span class="text-accent font-bold">Universitas Ma'soem</span>, Prodi Komputerisasi Akuntansi.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 md:gap-5">
+                        <div class="p-6 md:p-8 card-premium rounded-[2rem] md:rounded-[2.5rem]">
+                            <span class="block text-3xl md:text-4xl font-black text-primary mb-1">15+</span>
+                            <span class="text-[9px] uppercase tracking-widest font-bold text-slate-400">Proyek Selesai</span>
+                        </div>
+                        <div class="p-6 md:p-8 card-premium rounded-[2rem] md:rounded-[2.5rem] bg-slate-900 text-white border-none">
+                            <span class="block text-lg md:text-xl font-bold text-white mb-1">Sumedang</span>
+                            <span class="text-[9px] uppercase tracking-widest font-bold text-slate-500">Domisili</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-8 md:space-y-10 bg-slate-50 p-8 md:p-10 rounded-[2.5rem] md:rounded-[3.5rem] border border-slate-100">
+                    <h3 class="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">Keahlian Teknis</h3>
+                    <div class="space-y-8">
+                        <div class="space-y-3">
+                            <div class="flex justify-between text-[10px] font-black uppercase tracking-widest">
+                                <span>Arsitektur & Logika</span>
+                                <span class="text-accent">85%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-white rounded-full overflow-hidden">
+                                <div class="h-full bg-primary w-[85%] rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between text-[10px] font-black uppercase tracking-widest">
+                                <span>Desain Antarmuka</span>
+                                <span class="text-accent">92%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-white rounded-full overflow-hidden">
+                                <div class="h-full bg-accent w-[92%] rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-karier" class="content-section hidden space-y-16 md:space-y-20 py-10">
+            <div class="max-w-3xl">
+                <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary mb-12 md:mb-16">Rekam Jejak<span class="text-accent">.</span></h2>
+                <div class="relative pl-8 md:pl-12 pb-16 border-l-2 border-slate-50">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-white border-4 border-accent rounded-full"></div>
+                    <span class="px-3 py-1 bg-blue-50 text-accent text-[9px] font-black uppercase tracking-widest rounded-full">2025 — Sekarang</span>
+                    <h4 class="text-xl md:text-2xl font-bold text-primary mt-5">Pengembang Mandiri (Freelancer)</h4>
+                    <p class="text-slate-500 mt-4 leading-relaxed font-light">Membangun infrastruktur digital kustom untuk UMKM dengan fokus pada efisiensi sistem menggunakan PHP & MySQL.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                <div class="p-8 md:p-10 card-premium rounded-[2.5rem] md:rounded-[3rem] flex flex-col justify-between h-56 md:h-64 group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center group-hover:bg-accent transition-colors duration-500">
+                        <i class="fas fa-trophy text-accent group-hover:text-white"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-black uppercase tracking-widest text-accent mb-2">Pencapaian Utama</p>
+                        <h5 class="text-xl md:text-2xl font-bold text-primary tracking-tight">Juara 1 Futsal Se-Jawa Barat</h5>
+                    </div>
+                </div>
+                <div class="p-8 md:p-10 card-premium rounded-[2.5rem] md:rounded-[3rem] flex flex-col justify-between h-56 md:h-64 bg-primary text-white border-none">
+                    <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center">
+                        <i class="fas fa-medal text-slate-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-black uppercase tracking-widest text-slate-500 mb-2">Prestasi Olahraga</p>
+                        <h5 class="text-xl md:text-2xl font-bold italic tracking-tight text-white">Juara Umum Atletik - Bupati Cup</h5>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-project" class="content-section hidden space-y-12 md:space-y-16 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 border-b border-slate-100 pb-12">
+                <div class="space-y-4">
+                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary">Karya Terpilih<span class="text-accent">.</span></h2>
+                    <p class="text-slate-400 text-[10px] font-bold uppercase tracking-[0.4em]">Live Repository Connection</p>
+                </div>
+                <a href="https://github.com/abdlmnsr" target="_blank" class="w-full md:w-auto text-center px-8 py-4 bg-slate-50 text-primary text-[10px] font-black uppercase tracking-widest rounded-2xl hover:bg-primary hover:text-white transition-all">Explore Full GitHub</a>
+            </div>
+
+            <div id="github-profile" class="hidden"></div>
+
+            <div id="repo-list" class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10"></div>
+        </section>
+
+        <section id="section-kontak" class="content-section hidden space-y-16 md:space-y-20 py-10">
+            <div class="text-center space-y-6">
+                <h2 class="text-4xl md:text-6xl font-extrabold tracking-tighter text-primary">Mari Berkolaborasi<span class="text-accent">.</span></h2>
+                <p class="text-slate-500 max-w-lg mx-auto font-medium opacity-60">"Mewujudkan visi menjadi realitas digital dengan presisi tinggi."</p>
+            </div>
+        
+            <div class="max-w-2xl mx-auto">
+                <form id="contact-form" class="space-y-10 md:space-y-12 bg-white">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
+                        <div class="relative group">
+                            <input type="text" id="contact-name" required placeholder=" " class="peer w-full bg-transparent border-b-2 border-slate-100 py-4 focus:border-accent outline-none transition-all text-lg font-medium">
+                            <label class="absolute left-0 top-4 text-slate-300 text-sm font-bold uppercase tracking-widest pointer-events-none transition-all duration-300">Nama Lengkap</label>
+                        </div>
+                        <div class="relative group">
+                            <input type="text" id="contact-subject" placeholder=" " class="peer w-full bg-transparent border-b-2 border-slate-100 py-4 focus:border-accent outline-none transition-all text-lg font-medium">
+                            <label class="absolute left-0 top-4 text-slate-300 text-sm font-bold uppercase tracking-widest pointer-events-none transition-all duration-300">Tujuan</label>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <textarea id="contact-msg" rows="4" required placeholder=" " class="peer w-full bg-transparent border-b-2 border-slate-100 py-4 focus:border-accent outline-none transition-all resize-none text-lg font-medium"></textarea>
+                        <label class="absolute left-0 top-4 text-slate-300 text-sm font-bold uppercase tracking-widest pointer-events-none transition-all duration-300">Pesan Anda</label>
+                    </div>
+                    <button type="submit" id="submit-btn" class="w-full py-6 bg-primary text-white text-[11px] font-black uppercase tracking-[0.4em] rounded-3xl hover:bg-accent transition-all duration-500 shadow-2xl">
+                        Kirim Pesan <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </form>
+
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-10 border-t border-slate-50 pt-16 mt-16 md:pt-20 md:mt-20">
+                    <a href="https://wa.me/6281234567890" target="_blank" class="w-14 h-14 md:w-16 md:h-16 rounded-[1.5rem] md:rounded-[2rem] bg-white shadow-xl flex items-center justify-center border border-slate-50 hover:bg-[#25D366] hover:text-white transition-all"><i class="fab fa-whatsapp text-xl"></i></a>
+                    <a href="https://instagram.com/abdlmnsr" target="_blank" class="w-14 h-14 md:w-16 md:h-16 rounded-[1.5rem] md:rounded-[2rem] bg-white shadow-xl flex items-center justify-center border border-slate-50 hover:bg-gradient-to-tr hover:from-yellow-400 hover:to-purple-600 hover:text-white transition-all"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="https://tiktok.com/@ak.dul" target="_blank" class="w-14 h-14 md:w-16 md:h-16 rounded-[1.5rem] md:rounded-[2rem] bg-white shadow-xl flex items-center justify-center border border-slate-50 hover:bg-black hover:text-white transition-all"><i class="fab fa-tiktok text-xl"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-10 text-center">
+        <p class="text-[9px] font-black uppercase tracking-[0.5em] text-slate-300">© <span id="year"></span> Abdul Muhamad Nasir</p>
+    </footer>
+
+    <script>
+        const INBOX_KEY = 'cv_internal_inbox';
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('menu-open');
+            if (isOpen) {
+                mobileMenu.classList.remove('menu-open');
+                menuIcon.classList.replace('fa-xmark', 'fa-bars-staggered');
+                document.body.style.overflow = 'auto';
+            } else {
+                mobileMenu.classList.add('menu-open');
+                menuIcon.classList.replace('fa-bars-staggered', 'fa-xmark');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function navigate(section) {
+            document.querySelectorAll('.content-section').forEach(el => {
+                el.classList.add('hidden');
+                el.style.opacity = '0';
+            });
+            
+            const target = document.getElementById('section-' + section);
+            if(target) {
+                target.classList.remove('hidden');
+                setTimeout(() => target.style.opacity = '1', 50);
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('nav-active'));
+            const activeBtn = document.getElementById('btn-' + section);
+            if (activeBtn) activeBtn.classList.add('nav-active');
+            
+            if(section === 'project') fetchGitHubRepos();
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function navigateMobile(section) {
+            toggleMenu();
+            setTimeout(() => navigate(section), 400);
+        }
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            
+            const newMessage = {
+                id: Date.now(),
+                timestamp: new Date().toLocaleString(),
+                sender: document.getElementById('contact-name').value,
+                subject: document.getElementById('contact-subject').value,
+                message: document.getElementById('contact-msg').value
+            };
+
+            const inbox = JSON.parse(localStorage.getItem(INBOX_KEY) || '[]');
+            inbox.push(newMessage);
+            localStorage.setItem(INBOX_KEY, JSON.stringify(inbox));
+
+            btn.innerHTML = 'Pesan Terkirim! <i class="fas fa-check ml-2"></i>';
+            btn.classList.replace('bg-primary', 'bg-green-500');
+            
+            this.reset();
+
+            setTimeout(() => {
+                btn.innerHTML = 'Kirim Pesan <i class="fas fa-paper-plane ml-2"></i>';
+                btn.classList.replace('bg-green-500', 'bg-primary');
+            }, 3000);
+        });
+
+        // GITHUB LOADER (UPDATED WITH PROFILE & STATS)
+        async function fetchGitHubRepos() {
+            const profileContainer = document.getElementById('github-profile');
+            const repoContainer = document.getElementById('repo-list');
+            const username = 'abdlmnsr';
+
+            repoContainer.innerHTML = '<div class="col-span-full py-20 text-center animate-pulse text-slate-300 uppercase tracking-widest text-[10px] font-bold">Sinkronisasi Data GitHub...</div>';
+
+            try {
+                const [profileRes, reposRes] = await Promise.all([
+                    fetch(`https://api.github.com/users/${username}`),
+                    fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`)
+                ]);
+
+                const profile = await profileRes.json();
+                const repos = await reposRes.json();
+
+                // 1. Render Profile Card
+                profileContainer.classList.remove('hidden');
+                profileContainer.innerHTML = `
+                    <div class="p-8 md:p-12 rounded-[3rem] bg-slate-50 border border-slate-100 flex flex-col md:flex-row items-center gap-8 mb-12">
+                        <img src="${profile.avatar_url}" alt="${profile.name}" class="w-32 h-32 rounded-[2.5rem] shadow-2xl grayscale hover:grayscale-0 transition-all duration-500">
+                        <div class="flex-1 text-center md:text-left space-y-4">
+                            <div>
+                                <h3 class="text-3xl font-black text-primary tracking-tighter">${profile.name || username}</h3>
+                                <p class="text-accent font-medium text-sm">@${profile.login}</p>
+                            </div>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-6">
+                                <div class="text-center md:text-left">
+                                    <span class="block text-xl font-bold text-primary">${profile.public_repos}</span>
+                                    <span class="text-[9px] uppercase tracking-widest font-black text-slate-400">Repositories</span>
+                                </div>
+                                <div class="text-center md:text-left">
+                                    <span class="block text-xl font-bold text-primary">${profile.followers}</span>
+                                    <span class="text-[9px] uppercase tracking-widest font-black text-slate-400">Followers</span>
+                                </div>
+                                <div class="text-center md:text-left">
+                                    <span class="block text-xl font-bold text-primary">${profile.following}</span>
+                                    <span class="text-[9px] uppercase tracking-widest font-black text-slate-400">Following</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="${profile.html_url}" target="_blank" class="px-8 py-4 bg-white border border-slate-200 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-primary hover:text-white transition-all shadow-sm">Follow Me</a>
+                    </div>
+                `;
+
+                // 2. Render Repository List
+                repoContainer.innerHTML = '';
+                repos.filter(r => !r.fork).forEach(r => {
+                    repoContainer.innerHTML += `
+                        <div class="p-8 md:p-10 card-premium rounded-[2.5rem] md:rounded-[3rem] group bg-white flex flex-col justify-between h-[280px] md:h-[320px]">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <i class="fab fa-github text-2xl text-slate-200 group-hover:text-accent transition-colors"></i>
+                                    <span class="text-[9px] font-black px-3 py-1 bg-slate-50 rounded-full text-slate-400 uppercase tracking-widest">${r.language || 'Code'}</span>
+                                </div>
+                                <h4 class="font-extrabold text-primary text-lg md:text-xl mb-3 capitalize tracking-tight">${r.name.replace(/-/g, ' ')}</h4>
+                                <p class="text-xs md:text-sm text-slate-400 line-clamp-2 leading-relaxed">${r.description || 'Pengembangan sistem informasi digital.'}</p>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-slate-50 pt-6 mt-6">
+                                <div class="flex gap-4">
+                                    <span class="text-[9px] font-bold text-slate-400"><i class="far fa-star mr-1"></i> ${r.stargazers_count}</span>
+                                    <span class="text-[9px] font-bold text-slate-400"><i class="fas fa-code-branch mr-1"></i> ${r.forks_count}</span>
+                                </div>
+                                <a href="${r.html_url}" target="_blank" class="text-[9px] md:text-[10px] font-black text-primary uppercase tracking-widest group-hover:text-accent transition-all">Source <i class="fas fa-arrow-right ml-1"></i></a>
+                            </div>
+                        </div>`;
+                });
+            } catch (e) { 
+                repoContainer.innerHTML = '<p class="text-center py-10 col-span-full font-medium text-slate-400">Gagal memuat data dari GitHub API.</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            navigate('home');
+        });
+    </script>
+</body>
+</html>
